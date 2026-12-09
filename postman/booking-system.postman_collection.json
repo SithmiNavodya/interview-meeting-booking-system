@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Interview & Meeting Slot Booking System",
+    "description": "Postman collection for testing Gamage Recruiters Interview & Meeting Slot Booking System API (Asia/Colombo).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Get Daily Schedule (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/bookings?date=2026-12-14",
+          "host": ["{{baseUrl}}"],
+          "path": ["bookings"],
+          "query": [
+            {
+              "key": "date",
+              "value": "2026-12-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Create Booking - Success (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Backend Engineer Interview\",\n  \"type\": \"Interview\",\n  \"date\": \"2026-12-14\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"10:30\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": ["{{baseUrl}}"],
+          "path": ["bookings"]
+        }
+      }
+    },
+    {
+      "name": "3. Create Booking - Overlap (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Team Standup\",\n  \"type\": \"Meeting\",\n  \"date\": \"2026-12-14\",\n  \"startTime\": \"10:15\",\n  \"endTime\": \"10:45\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": ["{{baseUrl}}"],
+          "path": ["bookings"]
+        }
+      }
+    },
+    {
+      "name": "4. Create Booking - Back-to-Back (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Product Design Review\",\n  \"type\": \"Meeting\",\n  \"date\": \"2026-12-14\",\n  \"startTime\": \"10:30\",\n  \"endTime\": \"11:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": ["{{baseUrl}}"],
+          "path": ["bookings"]
+        }
+      }
+    },
+    {
+      "name": "5. Create Booking - Invalid Time Range (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Invalid Slot\",\n  \"type\": \"Interview\",\n  \"date\": \"2026-12-14\",\n  \"startTime\": \"11:30\",\n  \"endTime\": \"11:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/bookings",
+          "host": ["{{baseUrl}}"],
+          "path": ["bookings"]
+        }
+      }
+    }
+  ]
+}

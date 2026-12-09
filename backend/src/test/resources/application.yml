@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:booking_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  sql:
+    init:
+      mode: never
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Colombo
+
+  jackson:
+    time-zone: Asia/Colombo
+
+app:
+  timezone: Asia/Colombo
+  cors:
+    allowed-origins: http://localhost:5173
