@@ -121,23 +121,23 @@ BUILD SUCCESS
 ### Verified Scenarios & Screenshots
 
 1. **Successful Booking (`201 Created`)**
-   - Request: `POST /api/bookings` with `{"title": "Backend Engineer Interview", "type": "Interview", "date": "2026-12-14", "startTime": "10:00", "endTime": "10:30"}`
+   - Request: `POST /api/bookings` with `{"title": "Backend Engineer Interview", "type": "Interview", "date": "2026-12-10", "startTime": "1:00", "endTime": "1:30"}`
    - Result: Returns `201 Created`; `GET /api/bookings?date=2026-12-14` returns bookings sorted by `startTime ASC`.
    - Verified by: `BookingControllerIntegrationTest.successfulBookingAndScheduleOrder`
 
    ![Successful Booking](test-evidence/successful-booking.png)
 
 2. **Overlapping Booking Rejected (`409 Conflict`)**
-   - Existing slot: `10:00–10:30` on `2026-12-14`
-   - Request: `POST /api/bookings` with `startTime: "10:15"`, `endTime: "10:45"`
-   - Result: Returns `409 Conflict` with `"Time slot 10:15-10:45 overlaps with existing Interview 'Frontend Interview' (10:00-10:30) on 2026-12-14."`
+   - Existing slot: `1:00–1:30` on `2026-12-10`
+   - Request: `POST /api/bookings` with `startTime: "1:00"`, `endTime: "1:30"`
+   - Result: Returns `409 Conflict` with `"Time slot 1:00-1:30 overlaps with existing Interview 'Frontend Interview' (1:00-11:30) on 2026-12-10."`
    - Verified by: `BookingControllerIntegrationTest.overlappingBookingIsRejected`
 
    ![Overlap Rejected](test-evidence/overlap-rejected.png)
 
 3. **Back-to-Back Booking Allowed (`201 Created`)**
-   - Existing slot: `10:00–10:30` on `2026-12-14`
-   - Request: `POST /api/bookings` with `startTime: "10:30"`, `endTime: "11:00"`
+   - Existing slot: `1:00–1:30` on `2026-12-10`
+   - Request: `POST /api/bookings` with `startTime: "1:30"`, `endTime: "2:00"`
    - Result: Returns `201 Created`; both bookings appear in order on the daily schedule.
    - Verified by: `BookingControllerIntegrationTest.backToBackBookingIsAllowed`
 
