@@ -118,12 +118,14 @@ Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-### Verified Scenarios
+### Verified Scenarios & Screenshots
 
 1. **Successful Booking (`201 Created`)**
    - Request: `POST /api/bookings` with `{"title": "Backend Engineer Interview", "type": "Interview", "date": "2026-12-14", "startTime": "10:00", "endTime": "10:30"}`
    - Result: Returns `201 Created`; `GET /api/bookings?date=2026-12-14` returns bookings sorted by `startTime ASC`.
    - Verified by: `BookingControllerIntegrationTest.successfulBookingAndScheduleOrder`
+
+   ![Successful Booking](test-evidence/successful-booking.png)
 
 2. **Overlapping Booking Rejected (`409 Conflict`)**
    - Existing slot: `10:00–10:30` on `2026-12-14`
@@ -131,16 +133,22 @@ BUILD SUCCESS
    - Result: Returns `409 Conflict` with `"Time slot 10:15-10:45 overlaps with existing Interview 'Frontend Interview' (10:00-10:30) on 2026-12-14."`
    - Verified by: `BookingControllerIntegrationTest.overlappingBookingIsRejected`
 
+   ![Overlap Rejected](test-evidence/overlap-rejected.png)
+
 3. **Back-to-Back Booking Allowed (`201 Created`)**
    - Existing slot: `10:00–10:30` on `2026-12-14`
    - Request: `POST /api/bookings` with `startTime: "10:30"`, `endTime: "11:00"`
    - Result: Returns `201 Created`; both bookings appear in order on the daily schedule.
    - Verified by: `BookingControllerIntegrationTest.backToBackBookingIsAllowed`
 
+   ![Back-to-Back Booking](test-evidence/back-to-back-success.png)
+
 4. **Invalid Time Range Rejected (`400 Bad Request`)**
    - Request: `POST /api/bookings` with `startTime: "11:30"`, `endTime: "11:00"` (and equal start/end `11:00–11:00`)
    - Result: Returns `400 Bad Request` with `"End time must be later than start time on the same date."`
    - Verified by: `BookingControllerIntegrationTest.invalidTimeRangeIsRejected`
+
+   ![Invalid Time Range](test-evidence/invalid-range.png)
 
 5. **Atomic Simultaneous Request Protection**
    - 10 concurrent threads simultaneously submit identical bookings (`15:00–15:30` on `2026-12-14`).
